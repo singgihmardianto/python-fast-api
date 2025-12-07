@@ -1,0 +1,53 @@
+[tool.poetry]
+name = "axiom-api"
+version = "0.0.1"
+description = "Axiom API is a monorepo backend service developed by FORTI Digital Studio"
+authors = ["Singgih Mardianto <singgihmardianto@gmail.com>"]
+readme = "README.md"
+packages = [
+    {include = "com_axiom_api/contact",from = "components"},
+    {include = "com_axiom_api/sm_core_api_service",from = "bases"},
+    {include = "com_axiom_api/abstract",from = "components"},
+    {include = "com_axiom_api/coa",from = "components"},
+    {include = "com_axiom_api/tag",from = "components"},
+    {include = "com_axiom_api/item",from = "components"},
+    {include = "com_axiom_api/util",from = "components"},
+    {include = "com_axiom_api/purchase",from = "components"},
+    {include = "com_axiom_api/sale",from = "components"},
+]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+fastapi = "^0.111.0"
+uvicorn = {extras = ["standard"], version = "^0.29.0"}
+sqlalchemy = "^2.0.30"
+psycopg2-binary = "^2.9.9"
+alembic = "^1.13.1"
+python-dotenv = "^1.0.1"
+sqlalchemy-utils = "^0.41.2"
+alembic-utils = "^0.8.3"
+
+[tool.ruff]
+line-length = 80
+indent-width = 2
+
+[tool.ruff.format]
+# Like Black, use double quotes for strings.
+quote-style = "double"
+
+# Like Black, indent with spaces, rather than tabs.
+indent-style = "space"
+
+# Like Black, automatically detect the appropriate line ending.
+line-ending = "auto"
+
+# Enable auto-formatting of code examples in docstrings. Markdown,
+# reStructuredText code/literal blocks and doctests are all supported.
+#
+# This is currently disabled by default, but it is planned for this
+# to be opt-out in the future.
+docstring-code-format = false
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

@@ -1,0 +1,12 @@
+{
+  "python.analysis.extraPaths": ["bases", "components"],
+  "[python]": {
+    "editor.defaultFormatter": "ms-python.black-formatter",
+    "editor.rulers": [80]
+  },
+  "ruff.configuration": "../pyproject.toml",
+  "editor.formatOnSave": true,
+  "editor.indentSize": 4,
+  "editor.tabSize": 4,
+  "editor.detectIndentation": false
+}
